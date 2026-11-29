@@ -60,10 +60,14 @@ const normalizeId = (id) => String(id || '').replace(/-/g, '').toLowerCase();
 
 // The admin picks full labels (Subbed) or short ones (Sub), and every answer from the plugin says which.
 let labelStyle = 'full';
+// And how the pills over posters look: 'labels' in the poster labels' look, or 'original'.
+let posterLook = 'labels';
 const noteLabelStyle = (body) => {
 	if (body && 'labelStyle' in body) labelStyle = body.labelStyle === 'short' ? 'short' : 'full';
+	if (body && 'posterLook' in body) posterLook = body.posterLook === 'original' ? 'original' : 'labels';
 };
 export const animeLabelStyle = () => labelStyle;
+export const animePosterLook = () => posterLook;
 
 const isNegativelyCached = (key) => {
 	const at = negativeCache[key];
@@ -159,7 +163,7 @@ export const fetchSeriesMarkers = async (seriesId, options = {}) => {
 			});
 
 			noteLabelStyle(body);
-			const data = {episodes, seasons, labelStyle};
+			const data = {episodes, seasons, labelStyle, posterLook};
 			seriesCache[key] = {fetchedAt: Date.now(), data};
 			entries[storedKey] = seriesCache[key];
 			saveStored();
